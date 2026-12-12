@@ -4,9 +4,9 @@ I’m a solo founder. I work with an AI agent called Francis, sometimes in Disco
 
 That’s how a bloke who works alone ends up building a collaborative wiki.
 
-**[WrenLore](https://github.com/wrenlore/wrenlore)** is a self-hosted wiki where people and their agents can read and update the same project decisions. [Try the handover from Codex to OpenCode](https://wrenlore.com/examples/agent-handover/) or read [why I built it](https://leostehlik.com/why-im-building-wrenlore/).
+**[WrenLore](https://github.com/wrenlore/wrenlore)** is a self-hosted wiki where people and their agents can read and update the same project decisions.<br>[Try the handover from Codex to OpenCode](https://wrenlore.com/examples/agent-handover/) or read [why I built it](https://leostehlik.com/why-im-building-wrenlore/).
 
-A dashboard can look lovely and still make it impossible to see who’s holding up a release. I built **[No Slop UI](https://github.com/LeoStehlik/no-slop-ui)** to help coding agents spot problems like that. [Drag the slider and find the blocked release](https://no-slop-ui.dev/compare/).
+A dashboard can look lovely and still make it impossible to see who’s holding up a release.<br>I built **[No Slop UI](https://github.com/LeoStehlik/no-slop-ui)** to help coding agents spot problems like that. [Drag the slider and find the blocked release](https://no-slop-ui.dev/compare/).
 
 ## Working with coding agents
 

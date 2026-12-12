@@ -20,10 +20,10 @@ A dashboard can look lovely and still make it impossible to see who’s holding 
 
 ## Research and experiments
 
-- **[Qwen4 vs Qwen3.8 Flash-Next](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff)** — Two real SQLite tickets, an hour each. Which patches passed the tests the agents never saw?
-- **[Local inference with OpenClaw](https://github.com/LeoStehlik/openclaw-local-inference-research)** — Why did the first reply take nine minutes? I looked at what the model had to read before it could say a word.
-- **Qwen on AMD Strix Halo** — [What went wrong with 3.6](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo) and [how 3.8 runs on Strata and llama.cpp](https://github.com/LeoStehlik/qwen3.8-strix-halo).
-- **[The Google Search API we scrapped](https://github.com/LeoStehlik/google-serp-egress-canary)** — The prototype worked. Then we priced up running it ourselves.
+- **[Qwen4 vs Qwen3.8 Flash-Next](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff)**<br>Two real SQLite tickets, an hour each. Which patches passed the tests the agents never saw?
+- **[Local inference with OpenClaw](https://github.com/LeoStehlik/openclaw-local-inference-research)**<br>Why did the first reply take nine minutes? I looked at what the model had to read before it could say a word.
+- **Qwen on AMD Strix Halo**<br>[What went wrong with 3.6](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo) and [how 3.8 runs on Strata and llama.cpp](https://github.com/LeoStehlik/qwen3.8-strix-halo).
+- **[The Google Search API we scrapped](https://github.com/LeoStehlik/google-serp-egress-canary)**<br>The prototype worked. Then we priced up running it ourselves.
 
 ## Sometimes I just want the piano to come in later
 

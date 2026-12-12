@@ -13,7 +13,7 @@ A dashboard can look lovely and still make it impossible to see who’s holding 
 | What went wrong? | What helps? |
 | --- | --- |
 | The agent says “done”. What did it actually check? | [Proof Loop](https://github.com/LeoStehlik/proof-loop) gives a second agent the acceptance criteria to check. [See a real check](https://github.com/LeoStehlik/proof-loop/blob/master/examples/demo-repo/tasks/nav-labels-proof/evidence.md). |
-| I’ve corrected the same mistake three times. | [Better Every Run](https://github.com/LeoStehlik/better-every-run) lets you review a correction before it becomes a standing rule. |
+| I’ve corrected the same mistake three times. | [Better Every Run](https://github.com/LeoStehlik/better-every-run) lets you review a correction before it becomes a rule. [Try it](https://leostehlik.com/better-every-run/). |
 | It built exactly what I asked for. Pity I was vague. | [Brief Master](https://github.com/LeoStehlik/brief-master) turns a rough request into a brief with testable outcomes. |
 | The new page looks like it belongs to a different app. | [Visual DNA](https://github.com/LeoStehlik/visual-dna) extracts reusable design rules from a screenshot or URL. |
 | I’ve cloned the repo. Where on earth do I start? | [Repo Tour](https://github.com/LeoStehlik/repo-tour) turns the code into a single offline HTML walkthrough. |

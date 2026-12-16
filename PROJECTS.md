@@ -6,7 +6,7 @@
 
 I maintain the [Skeptikal Techie fork of Strata](https://github.com/LeoStehlik/Strata). I publish [two Linux builds](https://github.com/LeoStehlik/Strata/releases/latest) for the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395.
 
-- **Qwen4-35B-A3B** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. We tuned [cold 16K prefill](https://github.com/LeoStehlik/qwen3.8-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) from 489 to 1,537 tokens/s.
+- **Qwen4-35B-A3B** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. We tuned [cold 16K prefill](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) from 489 to 1,537 tokens/s.
 - **Qwen3.8 Flash-Next** runs in OpenCode with Alexey Fateev’s loop adapter set to two passes. The [build notes](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md) cover both engines, model files and launch settings.
 
 ## Inference experiments
@@ -14,7 +14,7 @@ I maintain the [Skeptikal Techie fork of Strata](https://github.com/LeoStehlik/S
 - [OpenClaw at 144K](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) shows why Qwen4 only had to read 403 new tokens after a tool call.
 - [Qwen4 vs Qwen3.8 Flash-Next](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) gives both models two SQLite tickets. You can replay their patches against tests they never saw.
 - [Local inference with OpenClaw](https://github.com/LeoStehlik/openclaw-local-inference-research) started with a nine-minute wait for the first reply.
-- [Qwen3.8 on Strix Halo](https://github.com/LeoStehlik/qwen3.8-strix-halo) compares Strata and llama.cpp as the conversation grows.
+- [Qwen on AMD Strix Halo](https://github.com/LeoStehlik/qwen-strix-halo) compares Strata and llama.cpp as the conversation grows.
 - [Earlier Qwen3.6 experiments](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo) document what went wrong on the same hardware.
 
 ## Working with agents

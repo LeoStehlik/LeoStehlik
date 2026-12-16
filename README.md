@@ -1,7 +1,7 @@
 # Hi, I’m Leo
 
-I’ve spent 30 years in the tech business. These days I build software with Francis, my AI agent. We disagree quite a bit.\
-I insist on it.
+I’ve spent 30 years in the tech business. These days I build software with Francis, my AI agent.\
+We disagree quite a bit. I insist on it.
 
 ## Skeptikal Techie builds
 

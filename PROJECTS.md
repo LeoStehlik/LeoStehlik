@@ -4,10 +4,16 @@
 
 ## Strata on AMD Strix Halo
 
-I maintain the [Skeptikal Techie fork of Strata](https://github.com/LeoStehlik/Strata). I publish [two Linux builds](https://github.com/LeoStehlik/Strata/releases/latest) for the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395.
+I maintain the [Skeptikal Techie fork of Strata](https://github.com/LeoStehlik/Strata). I publish [two Linux builds](https://github.com/LeoStehlik/Strata/releases/latest) for the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395. The [v0.2.33 setup guide](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.33-gfx1151/docs/SKEPTIKAL_TECHIE.md) covers both engines, model files and launch settings.
 
-- **Qwen4-35B-A3B** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. We tuned [cold 16K prefill](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) from 489 to 1,537 tokens/s.
-- **Qwen3.8 Flash-Next** runs in OpenCode with Alexey Fateev’s loop adapter set to two passes. The [build notes](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.32-gfx1151/docs/SKEPTIKAL_TECHIE.md) cover both engines, model files and launch settings.
+- **Qwen4-35B-A3B** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. On [v0.2.33](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#which-drafter-for-qwen4), the mix of cold 4K and 16K prompts averaged 1,662.9 tok/sec for prefill and 63.8 tok/sec for generation.
+- **Qwen3.8 Flash-Next** runs in OpenCode with Alexey Fateev’s loop adapter set to two passes. On [one tool follow-up](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#live-checks-on-tiercel) it reused 5,915 of 5,962 input tokens and read just 47.
+
+### What made Qwen4 faster?
+
+- [The first round of tuning](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) took cold 16K prefill from **489 to 1,537 tok/sec** on the same prompt.
+- [The v0.2.32 R2 kernel](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-exact-injection-2026-12-16) cut a cold 64K request from **44.55 to 40.89 seconds**. All 40,654,080 intermediate FP32 values matched the reference bit for bit.
+- In [our v0.2.33 tool-call test](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#both-requests-together), keeping the original argument text lifted cache reuse from **3.10% to 99.28%**. That follow-up was **9.88× faster**. Including the cold first request, the two calls took **41.2% less time** (8.277 s down to 4.870 s). We ran each setting twice and excluded the tool’s own runtime.
 
 ## Inference experiments
 

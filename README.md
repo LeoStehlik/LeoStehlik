@@ -5,15 +5,17 @@ We disagree quite a bit. I insist on it.
 
 ## Skeptikal Techie builds
 
-I maintain [two Linux builds of Strata](https://github.com/LeoStehlik/Strata) for AMD Strix Halo. I run both on a Ryzen AI Max+ 395 with 128 GB of unified memory.
+I maintain [two Linux builds of Strata](https://github.com/LeoStehlik/Strata) for AMD Strix Halo. I run both on my Ryzen AI Max+ 395 with 128 GB of unified memory.
 
-**Qwen4 Q8_0 + BF16 PLE** powers Francis on Discord via OpenClaw. We took [cold 16K prefill](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) from 489 to 1,537 tokens/s. In a live chat, Strata hit **1,400 tokens/s** on a cold 143,066-token prompt.
+**Qwen4 Q8_0 + BF16 PLE** powers Francis on Discord via OpenClaw. With v0.2.33, [cold 64K prefill](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#64k-and-sql-checks) averaged **1,617 tok/sec**.
 
-Across the next seven requests, Strata reused **98.8%** of 1,076,679 input tokens. Prefill took **12.53 seconds** in total.
+In [one tool-call test](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#the-tool-turn), Qwen4 reread 5,681 tokens just to tell me there were 38 crates. We kept the original argument text and ran the test twice more. **42 tokens. Both bloody times.** The average wait for that reply fell from 3.779 s to 0.383 s.
+
+In an earlier [live Discord chat](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md), Strata read 143,066 tokens cold at **1,400 tok/sec**. Across the next seven requests it reused **98.8%** of 1,076,679 input tokens. Those seven prefills took **12.53 seconds** in total.
 
 **Qwen3.8 Flash-Next** runs a two-pass loop for coding in OpenCode. My [SQLite bake-off](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) measures time to a working patch.
 
-[Downloads](https://github.com/LeoStehlik/Strata/releases/latest) · [Live OpenClaw trace](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md)
+[Download v0.2.33](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151) · [How we got here](https://github.com/LeoStehlik/LeoStehlik/blob/main/PROJECTS.md#what-made-qwen4-faster) · [Verify the numbers](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#verify-the-results)
 
 ## Other projects
 

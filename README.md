@@ -5,7 +5,9 @@ We disagree quite a bit. I insist on it.
 
 ## Skeptikal Techie builds
 
-I maintain [two Linux builds of Strata](https://github.com/LeoStehlik/Strata) for AMD Strix Halo. I run both on my Ryzen AI Max+ 395 with 128 GB of unified memory.
+I maintain [Skeptikal Strata](https://github.com/LeoStehlik/skeptikal-strata) for AMD Strix Halo. I test the Linux builds on my Ryzen AI Max+ 395 with 128 GB of unified memory.
+
+**[Muse Glimmer 1.5 30B INT4](https://github.com/LeoStehlik/skeptikal-strata#muse-glimmer-15-on-strix-halo)** now runs on the Radeon 8060S with DFlash-2. [Linux preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151).
 
 **Qwen4 Q8_0 + BF16 PLE** powers Francis on Discord via OpenClaw. With v0.2.33, [cold 64K prefill](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#64k-and-sql-checks) averaged **1,617 tok/sec**.
 
@@ -15,7 +17,7 @@ In an earlier [live Discord chat](https://github.com/LeoStehlik/openclaw-local-i
 
 **Qwen3.8 Flash-Next** runs a two-pass loop for coding in OpenCode. My [SQLite bake-off](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) measures time to a working patch.
 
-[Download v0.2.33](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.33-gfx1151) · [How we got here](https://github.com/LeoStehlik/LeoStehlik/blob/main/PROJECTS.md#what-made-qwen4-faster) · [Verify the numbers](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#verify-the-results)
+[Qwen builds v0.2.34](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) · [How we got here](https://github.com/LeoStehlik/LeoStehlik/blob/main/PROJECTS.md#what-made-qwen4-faster) · [Verify v0.2.33](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#verify-the-results)
 
 ## Other projects
 

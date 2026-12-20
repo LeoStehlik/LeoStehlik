@@ -4,10 +4,11 @@
 
 ## Strata on AMD Strix Halo
 
-I maintain the [Skeptikal Techie fork of Strata](https://github.com/LeoStehlik/Strata). I publish [two Linux builds](https://github.com/LeoStehlik/Strata/releases/latest) for the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395. The [v0.2.33 setup guide](https://github.com/LeoStehlik/Strata/blob/skeptikal-techie-v0.2.33-gfx1151/docs/SKEPTIKAL_TECHIE.md) covers both engines, model files and launch settings.
+I maintain [Skeptikal Strata](https://github.com/LeoStehlik/skeptikal-strata) for the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395. The [Qwen builds](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) and [Glimmer preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151) ship as separate Linux binaries.
 
-- **Qwen4-35B-A3B** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. On [v0.2.33](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#which-drafter-for-qwen4), the mix of cold 4K and 16K prompts averaged 1,662.9 tok/sec for prefill and 63.8 tok/sec for generation.
-- **Qwen3.8 Flash-Next** runs in OpenCode with Alexey Fateev’s loop adapter set to two passes. On [one tool follow-up](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#live-checks-on-tiercel) it reused 5,915 of 5,962 input tokens and read just 47.
+- **[Muse Glimmer 1.5 30B INT4](https://github.com/LeoStehlik/skeptikal-strata#muse-glimmer-15-on-strix-halo)** runs with DFlash-2, tool calls and optional image input.
+- **[Qwen4-35B-A3B](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md#qwen4-q8-with-bf16)** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. On [v0.2.33](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#which-drafter-for-qwen4), the mix of cold 4K and 16K prompts averaged 1,662.9 tok/sec for prefill and 63.8 tok/sec for generation.
+- **[Qwen3.8 Flash-Next](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md#flash-next-t2)** runs in OpenCode with Alexey Fateev’s loop adapter set to two passes. On [one tool follow-up](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#live-checks-on-tiercel) it reused 5,915 of 5,962 input tokens and read just 47.
 
 ### What made Qwen4 faster?
 

@@ -4,9 +4,9 @@
 
 ## Strata on AMD Strix Halo
 
-I maintain [Skeptikal Strata](https://github.com/LeoStehlik/skeptikal-strata) for the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395. The [Qwen builds](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151) and [Glimmer preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-glimmer-1.5-gfx1151) ship as separate Linux binaries.
+I maintain [Skeptikal Strata](https://github.com/LeoStehlik/skeptikal-strata) for the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395. The [Qwen builds](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) and [Glimmer two-pass preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.1) ship as separate Linux binaries.
 
-- **[Muse Glimmer 1.5 30B INT4](https://github.com/LeoStehlik/skeptikal-strata#muse-glimmer-15-on-strix-halo)** runs with DFlash-2, tool calls and optional image input.
+- **[Muse Glimmer 1.5 30B INT4](https://github.com/LeoStehlik/skeptikal-strata#muse-glimmer-15-on-strix-halo)** runs with DFlash-2. The [loop adapter](https://huggingface.co/skeptikaltechie/Muse-Glimmer-1.5-30B-INT4-Two-Pass-Loop-Adapter) adds a second pass and leaves the original INT4 weights untouched.
 - **[Qwen4-35B-A3B](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md#qwen4-q8-with-bf16)** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. On [v0.2.33](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#which-drafter-for-qwen4), the mix of cold 4K and 16K prompts averaged 1,662.9 tok/sec for prefill and 63.8 tok/sec for generation.
 - **[Qwen3.8 Flash-Next](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md#flash-next-t2)** runs in OpenCode with Alexey Fateev’s loop adapter set to two passes. On [one tool follow-up](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#live-checks-on-tiercel) it reused 5,915 of 5,962 input tokens and read just 47.
 
@@ -19,7 +19,7 @@ I maintain [Skeptikal Strata](https://github.com/LeoStehlik/skeptikal-strata) fo
 ## Inference experiments
 
 - [OpenClaw at 144K](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md) shows why Qwen4 only had to read 403 new tokens after a tool call.
-- [Qwen4 vs Qwen3.8 Flash-Next](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff) gives both models two SQLite tickets. You can replay their patches against tests they never saw.
+- [Local LLM Coding Bake-off](https://github.com/LeoStehlik/local-llm-coding-bakeoff) covers Muse Glimmer, Qwen4, Qwen3.8 Flash-Next and GLM-5.3-Flash. Replay the SQLite patches, inspect the WrenLore UI checks or see which defects each reviewer caught before voting to merge.
 - [Local inference with OpenClaw](https://github.com/LeoStehlik/openclaw-local-inference-research) started with a nine-minute wait for the first reply.
 - [Qwen on AMD Strix Halo](https://github.com/LeoStehlik/qwen-strix-halo) compares Strata and llama.cpp as the conversation grows.
 - [Earlier Qwen3.6 experiments](https://github.com/LeoStehlik/qwen3.6-35b-a3b-strix-halo) document what went wrong on the same hardware.

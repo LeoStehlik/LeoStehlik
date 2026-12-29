@@ -1,6 +1,6 @@
 # Projects and experiments
 
-[Back to my profile](https://github.com/LeoStehlik) · [Blog](https://leostehlik.com/) · [Skeptikal Techie](https://skeptikaltechie.com/)
+[Back to my profile](https://github.com/LeoStehlik)
 
 ## Goldcrest on AMD Strix Halo
 
@@ -16,7 +16,14 @@
 - [The first round of tuning](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) took cold 16K prefill from **489 to 1,537 tok/sec** on the same prompt.
 - [The v0.2.32 R2 kernel](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-exact-injection-2026-12-16) cut a cold 64K request from **44.55 to 40.89 seconds**. All 40,654,080 intermediate FP32 values matched the reference bit for bit.
 - On v0.2.33, [cold 64K prefill](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#64k-and-sql-checks) averaged **1,617 tok/sec**.
-- In [our v0.2.33 tool-call test](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#both-requests-together), keeping the original argument text lifted cache reuse from **3.10% to 99.28%**. That follow-up was **9.88× faster**. Including the cold first request, the two calls took **41.2% less time** (8.277 s down to 4.870 s). We ran each setting twice and excluded the tool’s own runtime.
+
+### How many crates?
+
+In [one dispatch lookup](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#the-tool-turn), Qwen4 reread 5,681 tokens just to tell me there were 38 crates. The client could turn `True` into `true` and reorder the arguments. Same meaning, different text. That was enough to break the prompt cache.
+
+We enabled [Strata’s fix](https://github.com/Niko1221/Strata/pull/9857) to keep the original argument text. How much did Qwen4 have to read? **42 tokens. Both times.** The average wait for that reply fell from 3.779 s to 0.383 s.
+
+[Counting the first request too](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#both-requests-together), the two calls took 41.2% less time. We ran each setting twice with the same input and tool result, excluding the tool’s own runtime.
 
 ## Inference experiments
 
@@ -42,6 +49,8 @@
 - [Music Edit](https://github.com/LeoStehlik/music-edit) cuts music to picture locally. Same mountain pass, same 30 seconds, same last chord. Listen to [the first cut](https://raw.githubusercontent.com/LeoStehlik/music-edit/main/docs/the-last-hairpin.mp3) and [the one where the camera holds the bend for another bar](https://raw.githubusercontent.com/LeoStehlik/music-edit/main/docs/the-last-hairpin-late.mp3).
 
 ## Writing and publishing
+
+I write [a blog](https://leostehlik.com/) and make videos as [Skeptikal Techie](https://skeptikaltechie.com/).
 
 - [Human Writing](https://github.com/LeoStehlik/human-writing) helps edit drafts where every story ends in a suspiciously tidy life lesson.
 - [WordPress Receipts](https://github.com/LeoStehlik/wordpress-receipts) checks that a scheduled post got a WordPress ID and its public URL actually loads.

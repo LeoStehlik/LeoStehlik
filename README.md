@@ -3,26 +3,13 @@
 I build software with Francis, my AI agent. Including the bits he runs on.\
 We disagree quite a bit. I insist on it.
 
-## Skeptikal Techie builds
+**[No Slop UI](https://github.com/LeoStehlik/no-slop-ui)** helps coding agents design interfaces. [One of these eight releases is blocked. Who do you ring?](https://no-slop-ui.dev/compare/)
 
-[**Goldcrest**](https://github.com/LeoStehlik/goldcrest) is my inference engine for AMD Strix Halo. You might know it as Skeptikal Strata. I build and test it on Tiercel, my Ryzen AI Max+ 395 with 128 GB of unified memory.
+**[WrenLore](https://github.com/wrenlore/wrenlore)** is our self-hosted wiki. We can [start in Codex and carry on in OpenCode](https://wrenlore.com/examples/agent-handover/) without having the same argument twice.
 
-On that one box, **Qwen4 Q8_0 + BF16 PLE** reads [32,768 tokens in 16.03 seconds](https://github.com/LeoStehlik/goldcrest/blob/main/docs/QWEN4_PREFILL.md). That’s **2,044 tok/sec**. At 131,072 tokens we cut the wait from **79.32 to 68.48 seconds**.
+**[Goldcrest](https://github.com/LeoStehlik/goldcrest)** is our inference engine for AMD Strix Halo. I rented an H100 to train a [two-pass adapter for Muse Glimmer](https://huggingface.co/skeptikaltechie/Muse-Glimmer-1.5-30B-INT4-Two-Pass-Loop-Adapter).\
+[The one I released](https://github.com/LeoStehlik/skeptikal-strata/discussions/1) came from the little AMD box on my desk.
 
-**Muse Glimmer 1.5 30B INT4** runs on the Radeon 8060S with DFlash-2. I trained a [two-pass loop adapter](https://huggingface.co/skeptikaltechie/Muse-Glimmer-1.5-30B-INT4-Two-Pass-Loop-Adapter) on this box. [Linux setup](https://github.com/LeoStehlik/goldcrest/blob/main/docs/GLIMMER_ORDER.md#install).
+I also [give local models real bugs to fix](https://github.com/LeoStehlik/local-llm-coding-bakeoff) and [make music for my motorbike videos](https://github.com/LeoStehlik/music-edit).
 
-I run Francis on Discord through OpenClaw. In [one tool-call test](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#the-tool-turn), Qwen4 reread 5,681 tokens just to tell me there were 38 crates. We kept the original argument text and ran the test twice more. **42 tokens. Both times.** The average wait for that reply fell from 3.779 s to 0.383 s.
-
-In my [Local LLM Coding Bake-off](https://github.com/LeoStehlik/local-llm-coding-bakeoff), Glimmer, **Qwen3.8 Flash-Next** two-pass and Qwen4 all scored **27/29** on two SQLite tickets. The fastest decoder finished last.
-
-[Goldcrest builds and setup](https://github.com/LeoStehlik/goldcrest#run-a-model) · [How we got here](https://github.com/LeoStehlik/LeoStehlik/blob/main/PROJECTS.md#what-made-qwen4-faster) · [Reproduce the Qwen4 results](https://github.com/LeoStehlik/qwen-strix-halo/blob/8e84e29b24ddf333958157bb6059918b7f9c7f45/experiments/gufo-qwen4-prefill-2026-12-29/RELEASE.md)
-
-## Other projects
-
-**[WrenLore](https://github.com/wrenlore/wrenlore)** is a self-hosted wiki Francis and I can both edit. I got tired of explaining yesterday’s decisions to a fresh session.
-
-**[No Slop UI](https://github.com/LeoStehlik/no-slop-ui)** helps coding agents design interfaces. [Can you spot the blocked release?](https://no-slop-ui.dev/compare/)
-
-**[Music Edit](https://github.com/LeoStehlik/music-edit)** lets me cut music to my motorbike footage. Sometimes I just want the piano to come in a bar later.
-
-[All projects](https://github.com/LeoStehlik/LeoStehlik/blob/main/PROJECTS.md) · [Blog](https://leostehlik.com/) · [Skeptikal Techie](https://skeptikaltechie.com/)
+[More projects and experiments](https://github.com/LeoStehlik/LeoStehlik/blob/main/PROJECTS.md)

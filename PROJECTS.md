@@ -2,16 +2,17 @@
 
 [Back to my profile](https://github.com/LeoStehlik) · [Blog](https://leostehlik.com/) · [Skeptikal Techie](https://skeptikaltechie.com/)
 
-## Strata on AMD Strix Halo
+## Goldcrest on AMD Strix Halo
 
-I maintain [Skeptikal Strata](https://github.com/LeoStehlik/skeptikal-strata) for the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395. The [Qwen builds](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.34-gfx1151-r2.2) and [Glimmer two-pass preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.1) ship as separate Linux binaries.
+[Goldcrest](https://github.com/LeoStehlik/goldcrest) grew out of [Skeptikal Strata](https://github.com/LeoStehlik/skeptikal-strata), my fork of [Niko Veit’s Strata](https://github.com/Niko1221/Strata). Development now lives in its own repository. The [Linux downloads and setup guides](https://github.com/LeoStehlik/goldcrest#run-a-model) cover the Radeon 8060S (gfx1151) in my Ryzen AI Max+ 395.
 
-- **[Muse Glimmer 1.5 30B INT4](https://github.com/LeoStehlik/skeptikal-strata#muse-glimmer-15-on-strix-halo)** runs with DFlash-2. The [loop adapter](https://huggingface.co/skeptikaltechie/Muse-Glimmer-1.5-30B-INT4-Two-Pass-Loop-Adapter) adds a second pass and leaves the original INT4 weights untouched.
-- **[Qwen4-35B-A3B](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md#qwen4-q8-with-bf16)** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. On [v0.2.33](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#which-drafter-for-qwen4), the mix of cold 4K and 16K prompts averaged 1,662.9 tok/sec for prefill and 63.8 tok/sec for generation.
-- **[Qwen3.8 Flash-Next](https://github.com/LeoStehlik/skeptikal-strata/blob/skeptikal-techie-v0.2.34-gfx1151/docs/SKEPTIKAL_TECHIE.md#flash-next-t2)** runs in OpenCode with Alexey Fateev’s loop adapter set to two passes. On [one tool follow-up](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#live-checks-on-tiercel) it reused 5,915 of 5,962 input tokens and read just 47.
+- **[Muse Glimmer 1.5 30B INT4](https://github.com/LeoStehlik/goldcrest/blob/main/docs/GLIMMER_ORDER.md)** runs with DFlash-2. The [loop adapter](https://huggingface.co/skeptikaltechie/Muse-Glimmer-1.5-30B-INT4-Two-Pass-Loop-Adapter) adds a second pass and leaves the original INT4 weights untouched.
+- **[Qwen4-35B-A3B](https://github.com/LeoStehlik/goldcrest/blob/main/docs/QWEN4_PREFILL.md)** runs in OpenClaw with Q8_0 weights and BF16 per-layer embeddings. On [v0.2.33](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#which-drafter-for-qwen4), the mix of cold 4K and 16K prompts averaged 1,662.9 tok/sec for prefill and 63.8 tok/sec for generation.
+- **[Qwen3.8 Flash-Next](https://github.com/LeoStehlik/goldcrest/blob/main/docs/SKEPTIKAL_TECHIE.md#flash-next-t2)** runs in OpenCode with Alexey Fateev’s loop adapter set to two passes. On [one tool follow-up](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#live-checks-on-tiercel) it reused 5,915 of 5,962 input tokens and read just 47.
 
 ### What made Qwen4 faster?
 
+- [2026.12.4 on the same hardware](https://github.com/LeoStehlik/goldcrest/tree/main/docs/bench-results/2026-12-29-qwen4-prefill) took cold 32K prefill from **1,760 to 2,044 tok/sec**. At 128K, reading time fell from **79.32 to 68.48 seconds**. The generated token IDs matched on all 131 paired requests.
 - [The first round of tuning](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) took cold 16K prefill from **489 to 1,537 tok/sec** on the same prompt.
 - [The v0.2.32 R2 kernel](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-exact-injection-2026-12-16) cut a cold 64K request from **44.55 to 40.89 seconds**. All 40,654,080 intermediate FP32 values matched the reference bit for bit.
 - In [our v0.2.33 tool-call test](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#both-requests-together), keeping the original argument text lifted cache reuse from **3.10% to 99.28%**. That follow-up was **9.88× faster**. Including the cold first request, the two calls took **41.2% less time** (8.277 s down to 4.870 s). We ran each setting twice and excluded the tool’s own runtime.

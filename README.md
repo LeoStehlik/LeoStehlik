@@ -13,8 +13,6 @@ On that one box, **Qwen4 Q8_0 + BF16 PLE** reads [32,768 tokens in 16.03 seconds
 
 I run Francis on Discord through OpenClaw. In [one tool-call test](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#the-tool-turn), Qwen4 reread 5,681 tokens just to tell me there were 38 crates. We kept the original argument text and ran the test twice more. **42 tokens. Both times.** The average wait for that reply fell from 3.779 s to 0.383 s.
 
-In an earlier [live Discord chat](https://github.com/LeoStehlik/openclaw-local-inference-research/blob/main/docs/findings/2026-12-16-strata-qwen4.md), Strata read 143,066 tokens cold at **1,400 tok/sec**. Across the next seven requests it reused **98.8%** of 1,076,679 input tokens. Those seven prefills took **12.53 seconds** in total.
-
 In my [Local LLM Coding Bake-off](https://github.com/LeoStehlik/local-llm-coding-bakeoff), Glimmer, **Qwen3.8 Flash-Next** two-pass and Qwen4 all scored **27/29** on two SQLite tickets. The fastest decoder finished last.
 
 [Goldcrest builds and setup](https://github.com/LeoStehlik/goldcrest#run-a-model) · [How we got here](https://github.com/LeoStehlik/LeoStehlik/blob/main/PROJECTS.md#what-made-qwen4-faster) · [Reproduce the Qwen4 results](https://github.com/LeoStehlik/qwen-strix-halo/blob/8e84e29b24ddf333958157bb6059918b7f9c7f45/experiments/gufo-qwen4-prefill-2026-12-29/RELEASE.md)

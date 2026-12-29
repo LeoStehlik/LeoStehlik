@@ -7,7 +7,7 @@ We disagree quite a bit. I insist on it.
 
 **[WrenLore](https://github.com/wrenlore/wrenlore)** is our self-hosted wiki. We can start in Codex and carry on in OpenCode without having the same argument twice.
 
-**[Goldcrest](https://github.com/LeoStehlik/goldcrest)** runs Qwen and Muse Glimmer on AMD Strix Halo. I trained a two-pass adapter for Glimmer on a rented H100 and on the little AMD box on my desk. The H100 was quicker. I released the one I trained at home.
+**[Goldcrest](https://github.com/LeoStehlik/goldcrest)** runs Qwen and Muse Glimmer locally. I trained a two-pass adapter for Glimmer on my AMD Strix Halo box.
 
 **[Local LLM Coding Bake-off](https://github.com/LeoStehlik/local-llm-coding-bakeoff)** is where I give different models the same bug to fix. I publish the patches, including the bad ones.
 

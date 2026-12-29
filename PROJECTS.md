@@ -15,6 +15,7 @@
 - [2026.12.4 on the same hardware](https://github.com/LeoStehlik/goldcrest/tree/main/docs/bench-results/2026-12-29-qwen4-prefill) took cold 32K prefill from **1,760 to 2,044 tok/sec**. At 128K, reading time fell from **79.32 to 68.48 seconds**. The generated token IDs matched on all 131 paired requests.
 - [The first round of tuning](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) took cold 16K prefill from **489 to 1,537 tok/sec** on the same prompt.
 - [The v0.2.32 R2 kernel](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-exact-injection-2026-12-16) cut a cold 64K request from **44.55 to 40.89 seconds**. All 40,654,080 intermediate FP32 values matched the reference bit for bit.
+- On v0.2.33, [cold 64K prefill](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#64k-and-sql-checks) averaged **1,617 tok/sec**.
 - In [our v0.2.33 tool-call test](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-v0.2.33-2026-12-17#both-requests-together), keeping the original argument text lifted cache reuse from **3.10% to 99.28%**. That follow-up was **9.88× faster**. Including the cold first request, the two calls took **41.2% less time** (8.277 s down to 4.870 s). We ran each setting twice and excluded the tool’s own runtime.
 
 ## Inference experiments
